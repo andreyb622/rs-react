@@ -72,3 +72,39 @@
   - Reducer events, effect-driven per-item refetch, the `isValid` argument of `useLocalStorage`, and the reason for the separate `useWeather` hook in terms of reuse/testability — justifications owed.
   - Lint warning `no-array-callback-reference` in `isSavedLocations.ts` left as is.
   - The app is not deployed; no live link yet.
+
+## 2026-12-15 — Deployment target
+
+- **Did:** Nothing implemented in this step; deployment config is not written yet.
+- **Options considered:** GitHub Pages, Netlify, Vercel, weighed against: site address (subpath vs domain root and what that means for Vite's `base`), where the build runs (host vs GitHub Actions, Node and pnpm versions), which branch is published, number of accounts and steps. Reading: Vite docs on deploying a static site.
+- **Decision & justification:** GitHub Pages ("deploy on GitHub", student's words). Declined by student — chose the target but gave no reason. Justification still owed.
+- **Concepts explained:** Difference between a site served from a repository subpath and from a domain root.
+- **Skills used:** none.
+- **TODO:** Set `base` for the repository subpath, add a deploy workflow, enable Pages in the repository settings, put the live link into the PR description.
+
+## 2026-12-15 — Vite `base` for GitHub Pages
+
+- **Did:** Nothing changed in the config; `vite.config.ts` keeps the default `base`. A test build into a scratch folder showed that assets are then requested from the domain root (`/assets/...`).
+- **Options considered:** Default `"/"`, a fixed repository prefix, relative `"./"`, a value taken from an environment variable at build time — weighed against: opening on `https://<account>.github.io/<repository>/`, local dev and preview, repository rename, nested URLs, amount of configuration. Reading: Vite docs, "Public Base Path" and "Deploying a Static Site".
+- **Decision & justification:** Default `base` (option A, student: "let's go with A"). Declined by student — no reason given, and the open question whether the site will be served from a custom domain (where the default works) or from the repository subpath (where it does not) was not answered. Justification still owed.
+- **Concepts explained:** What `base` is; why a site on a repository subpath cannot load root-relative asset URLs.
+- **Skills used:** none.
+- **TODO:** Confirm the real address of the deployed site; if it is a subpath, the deployed page will load without scripts and styles and this decision has to be revisited.
+
+## 2026-12-15 — Vite `base` revisited (supersedes the previous `base` entry)
+
+- **Did:** Nothing changed in the config yet; the student is to set `base` in `vite.config.ts` himself.
+- **Options considered:** Same four options and criteria as in the previous `base` entry; the table of which option finds the assets for a repository subpath vs a domain root was shown.
+- **Decision & justification:** Fixed repository prefix, option B (student: "let's go with B"), replacing option A. Declined by student — no reason given for B over C and D. Justification still owed.
+- **Concepts explained:** Which `base` values load assets on a subpath address and which on a domain root.
+- **Skills used:** none.
+- **TODO:** Set the prefix in `vite.config.ts`, rebuild into a scratch folder and check `src`/`href` in `index.html`, then write the deploy workflow and enable Pages. If the repository is renamed or a custom domain is added, `base` has to change.
+
+## 2026-12-15 — Deploy workflow: which branch is published
+
+- **Did:** Added `.github/workflows/deploy.yml` (build with pnpm and the Node version from `.nvmrc`, upload `dist/`, publish to GitHub Pages). The workflow file itself was written by the assistant as mechanical tooling after the branch decision below was logged; the student reviews it.
+- **Options considered:** Working branch, target branch `functional-components`, `main`, any of them plus a manual run — weighed against: which branch holds the version the reviewer must open while the PR is not merged, what happens after the merge, manual re-publish, environment branch rules of `github-pages`.
+- **Decision & justification:** Publish from the working branch `functional-components_andreyb622` — "so that the reviewer sees the version" (student's words).
+- **Concepts explained:** Build job vs deploy job (`needs`), the permissions Pages requires, `.nvmrc` and `packageManager` as the source of tool versions.
+- **Skills used:** none.
+- **TODO:** Switch the Pages source to GitHub Actions in the repository settings; check that the `github-pages` environment allows this branch; put the live link into the PR description.
