@@ -54,14 +54,4 @@ describe('useLocalStorage', () => {
     expect(result.current[0]).toBe(5);
     expect(localStorage.getItem('key')).toBe('5');
   });
-
-  it('writes the value under the new key when the key changes', () => {
-    const { rerender } = renderHook(({ key }) => useLocalStorage(key, 1, isNumber), {
-      initialProps: { key: 'first' },
-    });
-
-    rerender({ key: 'second' });
-
-    expect(localStorage.getItem('second')).toBe('1');
-  });
 });

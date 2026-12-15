@@ -37,9 +37,7 @@ describe('useWeather', () => {
 
   it('loads weather for the query', async () => {
     const { result } = renderHook(() => useWeather(parisQuery));
-
     expect(result.current).toEqual({ status: 'loading' });
-
     await waitFor(() => expect(result.current.status).toBe('success'));
 
     expect(result.current.result).toEqual({ ...geo, unit: 'metric', weather });
@@ -50,37 +48,41 @@ describe('useWeather', () => {
     );
   });
 
-  it('returns the error message when the request fails', async () => {
-    vi.mocked(getGeocodeCity).mockRejectedValue(new Error('City not found'));
-
-    const { result } = renderHook(() => useWeather(parisQuery));
-
-    await waitFor(() => expect(result.current.status).toBe('error'));
-
-    expect(result.current.error).toBe('City not found');
-  });
-
-  it('returns a fallback message when a non-Error is thrown', async () => {
-    vi.mocked(getWeather).mockRejectedValue('boom');
-
-    const { result } = renderHook(() => useWeather(parisQuery));
-
-    await waitFor(() => expect(result.current.status).toBe('error'));
-
-    expect(result.current.error).toBe('Something went wrong.');
-  });
-
   it('shows loading instead of the old result when the query changes', async () => {
     const { result, rerender } = renderHook(({ query }) => useWeather(query), {
       initialProps: { query: parisQuery },
     });
     await waitFor(() => expect(result.current.status).toBe('success'));
-
     rerender({ query: berlinQuery });
-
     expect(result.current).toEqual({ status: 'loading' });
     await waitFor(() => expect(result.current.status).toBe('success'));
     expect(result.current.result?.unit).toBe('imperial');
+  });
+
+  it('returns to idle when the query becomes null', async () => {
+    const { result, rerender } = renderHook(
+      ({ query }: { query: SearchQuery | null }) => useWeather(query),
+      { initialProps: { query: parisQuery as SearchQuery | null } },
+    );
+    await waitFor(() => expect(result.current.status).toBe('success'));
+    rerender({ query: null });
+    expect(result.current).toEqual({ status: 'idle' });
+  });
+});
+
+describe('useWeather error and aborts', () => {
+  it('returns the error message when the request fails', async () => {
+    vi.mocked(getGeocodeCity).mockRejectedValue(new Error('City not found'));
+    const { result } = renderHook(() => useWeather(parisQuery));
+    await waitFor(() => expect(result.current.status).toBe('error'));
+    expect(result.current.error).toBe('City not found');
+  });
+
+  it('returns a fallback message when a non-Error is thrown', async () => {
+    vi.mocked(getWeather).mockRejectedValue('boom');
+    const { result } = renderHook(() => useWeather(parisQuery));
+    await waitFor(() => expect(result.current.status).toBe('error'));
+    expect(result.current.error).toBe('Something went wrong.');
   });
 
   it('aborts the previous request and ignores its late response', async () => {
@@ -111,22 +113,8 @@ describe('useWeather', () => {
       requestSignal = signal;
       return new Promise(() => {});
     });
-
     const { unmount } = renderHook(() => useWeather(parisQuery));
     unmount();
-
     expect(requestSignal?.aborted).toBe(true);
-  });
-
-  it('returns to idle when the query becomes null', async () => {
-    const { result, rerender } = renderHook(
-      ({ query }: { query: SearchQuery | null }) => useWeather(query),
-      { initialProps: { query: parisQuery as SearchQuery | null } },
-    );
-    await waitFor(() => expect(result.current.status).toBe('success'));
-
-    rerender({ query: null });
-
-    expect(result.current).toEqual({ status: 'idle' });
   });
 });

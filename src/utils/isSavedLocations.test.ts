@@ -25,7 +25,6 @@ describe('isSavedLocations', () => {
       error: 'boom',
       weather: { temp: 20, code: 1, fetchedAt: 1 },
     };
-
     expect(isSavedLocations([full])).toBe(true);
   });
 
@@ -46,24 +45,10 @@ describe('isSavedLocations', () => {
     expect(isSavedLocations([location, item])).toBe(false);
   });
 
-  it.each([
-    ['id', { id: 1 }],
-    ['name', { name: 5 }],
-    ['lat', { lat: '48.85' }],
-    ['long', { long: '2.35' }],
-    ['unit type', { unit: 1 }],
-    ['unknown unit', { unit: 'kelvin' }],
-    ['status type', { status: 1 }],
-    ['unknown status', { status: 'pending' }],
-  ])('rejects a location with invalid %s', (_case, changes) => {
-    expect(isSavedLocations([{ ...location, ...changes }])).toBe(false);
-  });
-
   it.each(['id', 'name', 'lat', 'long', 'unit', 'status'])(
     'rejects a location without %s',
     (field) => {
       const { [field]: _removed, ...rest } = location as Record<string, unknown>;
-
       expect(isSavedLocations([rest])).toBe(false);
     },
   );

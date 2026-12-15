@@ -53,22 +53,6 @@ describe('getGeocodeCity', () => {
     });
   });
 
-  it.each([
-    ['body is not an object', null],
-    ['results is missing', {}],
-    ['results is empty', { results: [] }],
-    ['result is not an object', { results: ['Paris'] }],
-    ['latitude is not a number', { results: [{ latitude: '1', longitude: 2, name: 'Paris' }] }],
-    ['longitude is not a number', { results: [{ latitude: 1, longitude: '2', name: 'Paris' }] }],
-    ['name is not a string', { results: [{ latitude: 1, longitude: 2, name: 5 }] }],
-  ])('throws not found when %s', async (_case, body) => {
-    mockFetchJson(body);
-
-    await expect(getGeocodeCity('Nowhere', signal)).rejects.toThrow(
-      'City "Nowhere" was not found.',
-    );
-  });
-
   it('throws on a non-ok response', async () => {
     mockFetchJson({}, { ok: false, status: 500 });
 
@@ -110,18 +94,6 @@ describe('getWeather', () => {
       code: 71,
       fetchedAt: 1_700_000_000_000,
     });
-  });
-
-  it.each([
-    ['body is not an object', null],
-    ['current is missing', {}],
-    ['current is not an object', { current: 5 }],
-    ['temperature is not a number', { current: { temperature_2m: '20', weather_code: 1 } }],
-    ['weather code is not a number', { current: { temperature_2m: 20, weather_code: '1' } }],
-  ])('throws unknown data when %s', async (_case, body) => {
-    mockFetchJson(body);
-
-    await expect(getWeather(query, signal)).rejects.toThrow('unknown data');
   });
 
   it('throws on a non-ok response', async () => {

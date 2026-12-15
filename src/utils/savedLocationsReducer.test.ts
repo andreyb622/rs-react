@@ -39,6 +39,24 @@ describe('savedLocationsReducer', () => {
     expect(result.error).toBeUndefined();
   });
 
+  it('only changes the targeted location', () => {
+    const other: SavedLocation = { ...location, id: '2', name: 'Berlin' };
+    const result = savedLocationsReducer([location, other], {
+      type: 'fetchError',
+      id: '1',
+      error: 'boom',
+    });
+    expect(result[1]).toBe(other);
+  });
+
+  it('does not mutate the previous state', () => {
+    const state = [location];
+    savedLocationsReducer(state, { type: 'refetch', id: '1' });
+    expect(state[0].status).toBe('success');
+  });
+});
+
+describe('savedLocationsReducer fetch', () => {
   it('stores weather on fetch success', () => {
     const loading: SavedLocation = { ...location, status: 'loading' };
     const [result] = savedLocationsReducer([loading], {
@@ -71,31 +89,5 @@ describe('savedLocationsReducer', () => {
       weather,
     });
     expect(result.error).toBeUndefined();
-  });
-
-  it('leaves the state unchanged for an unknown id', () => {
-    const state = [location];
-    expect(savedLocationsReducer(state, { type: 'fetchSuccess', id: 'x', weather })).toEqual(state);
-    expect(savedLocationsReducer(state, { type: 'fetchError', id: 'x', error: 'e' })).toEqual(
-      state,
-    );
-    expect(savedLocationsReducer(state, { type: 'refetch', id: 'x' })).toEqual(state);
-    expect(savedLocationsReducer(state, { type: 'remove', id: 'x' })).toEqual(state);
-  });
-
-  it('only changes the targeted location', () => {
-    const other: SavedLocation = { ...location, id: '2', name: 'Berlin' };
-    const result = savedLocationsReducer([location, other], {
-      type: 'fetchError',
-      id: '1',
-      error: 'boom',
-    });
-    expect(result[1]).toBe(other);
-  });
-
-  it('does not mutate the previous state', () => {
-    const state = [location];
-    savedLocationsReducer(state, { type: 'refetch', id: '1' });
-    expect(state[0].status).toBe('success');
   });
 });

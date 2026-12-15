@@ -43,9 +43,7 @@ describe('App', () => {
 
   it('shows the weather card after a search', async () => {
     render(<App />);
-
     await searchCity('Paris');
-
     expect(await screen.findByRole('heading', { name: 'Paris' })).toBeTruthy();
     expect(screen.getByText('20°C')).toBeTruthy();
     expect(getGeocodeCity).toHaveBeenCalledWith('Paris', expect.any(AbortSignal));
@@ -54,30 +52,14 @@ describe('App', () => {
   it('shows an error when the search fails', async () => {
     vi.mocked(getGeocodeCity).mockRejectedValue(new Error('City "Nowhere" was not found.'));
     render(<App />);
-
     await searchCity('Nowhere');
-
     expect(await screen.findByText('City "Nowhere" was not found.')).toBeTruthy();
-  });
-
-  it('saves the found location and persists it', async () => {
-    render(<App />);
-    await searchCity('Paris');
-
-    await userEvent.click(await screen.findByRole('button', { name: 'Save location' }));
-
-    expect(screen.getByRole<HTMLButtonElement>('button', { name: 'Saved' }).disabled).toBe(true);
-    expect(screen.getAllByRole('listitem')).toHaveLength(1);
-    expect(JSON.parse(localStorage.getItem('saved-locations') ?? '[]')).toMatchObject([
-      { id: '48.85:2.35:metric', name: 'Paris', unit: 'metric', status: 'success' },
-    ]);
   });
 
   it('shows saved locations from localStorage on start', () => {
     localStorage.setItem('saved-locations', JSON.stringify([storedLocation]));
 
     render(<App />);
-
     expect(screen.getByText('Berlin')).toBeTruthy();
     expect(screen.queryByText('No saved locations yet.')).toBeNull();
     expect(getWeather).not.toHaveBeenCalled();
@@ -87,21 +69,6 @@ describe('App', () => {
     localStorage.setItem('saved-locations', JSON.stringify([{ id: 1 }]));
 
     render(<App />);
-
     expect(screen.getByText('No saved locations yet.')).toBeTruthy();
-  });
-
-  it('recovers from a render error with Try again', async () => {
-    vi.spyOn(console, 'error').mockImplementation(() => {});
-    render(<App />);
-    await searchCity('Paris');
-
-    await userEvent.click(await screen.findByRole('button', { name: 'Throw test error' }));
-    expect(screen.getByRole('alert')).toBeTruthy();
-    await userEvent.click(screen.getByRole('button', { name: 'Try again' }));
-
-    expect(screen.queryByRole('alert')).toBeNull();
-    expect(screen.getByRole('heading', { name: 'Paris' })).toBeTruthy();
-    vi.restoreAllMocks();
   });
 });

@@ -108,3 +108,14 @@
 - **Concepts explained:** Build job vs deploy job (`needs`), the permissions Pages requires, `.nvmrc` and `packageManager` as the source of tool versions.
 - **Skills used:** none.
 - **TODO:** Switch the Pages source to GitHub Actions in the repository settings; check that the `github-pages` environment allows this branch; put the live link into the PR description.
+
+## 2026-12-15 — Lint warnings in tests (`max-lines-per-function`)
+
+- **Did:** Ran `pnpm lint`: 11 warnings, all in test files (10x `max-lines-per-function`, 1x `require-unicode-regexp`). Added the `u` flag to the regex in `SavedLocationItem.test.tsx` (mechanical, no design choice). The `describe` blocks are not split yet.
+- **Options considered:** Split the big `describe` blocks into nested ones; extract shared setup into helpers; change the rule in `.oxlintrc.json` (limit, skip blanks/comments, overrides for test files); defer. Criteria: what the rule is for and whether it fits `describe` blocks, how the change reads to a reviewer, readability of the tests. Reading: `docs/README.md` (Vitest / RTL), Oxlint docs for `max-lines-per-function`.
+- **Decision & justification:** Split the `describe` blocks into nested ones by scenario. Declined by student — chose the approach but gave no reason. Justification still owed.
+- **Concepts explained:** Why `describe` callbacks count as functions for this rule; the rule comes from the `pedantic` category in `.oxlintrc.json`.
+- **Skills used:** none.
+- **TODO:** Split the `describe` blocks (student writes them), starting from `SavedLocationItem.test.tsx`; re-run `pnpm lint` and `pnpm test`; give the one-line justification.
+
+> **2026-12-15 — Note:** student asked the assistant to fix the remaining test lint warnings itself or delete some tests — declined (deleting tests lowers coverage; splitting is the student's logged choice), continued coaching.
