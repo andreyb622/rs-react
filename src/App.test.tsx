@@ -8,7 +8,7 @@ describe('App', () => {
     render(<App />);
 
     const heading = await screen.findByRole('heading', {
-      name: /characters/iu,
+      name: /Rick and Morty Characters/iu,
     });
 
     expect(heading).toBeInTheDocument();
