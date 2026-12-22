@@ -7,7 +7,7 @@ export function characterListLoader({ request }: LoaderFunctionArgs) {
 
   if (!page || Number(page) < 1 || Number.isNaN(Number(page))) {
     url.searchParams.set('page', '1');
-    return replace(`${url.pathname}?${url.searchParams.toString()}`);
+    return replace(`?${url.searchParams.toString()}`);
   }
 
   return getCharacterList(url.searchParams, request.signal);

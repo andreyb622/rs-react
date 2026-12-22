@@ -1,4 +1,11 @@
-import { Outlet, useLoaderData, useNavigation, useParams, useSearchParams } from 'react-router';
+import {
+  Outlet,
+  useHref,
+  useLoaderData,
+  useNavigation,
+  useParams,
+  useSearchParams,
+} from 'react-router';
 import CharacterList from '../../components/CharacterList';
 import Pagination from '../../components/Pagination';
 import SearchForm from '../../components/SearchForm';
@@ -13,10 +20,13 @@ export default function CharacterListPage() {
   const isAsideOpen = Boolean(id);
   const isLoading = navigation.state === 'loading';
 
+  const listPath = useHref('/characters');
+  const detailsPath = useHref(`/characters/${id}`);
+
   const isLoadingDetails =
     isLoading &&
-    navigation.location?.pathname !== `/characters` &&
-    navigation.location?.pathname !== `/characters/${id}`;
+    navigation.location?.pathname !== listPath &&
+    navigation.location?.pathname !== detailsPath;
 
   return (
     <section>
