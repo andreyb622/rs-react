@@ -1,5 +1,7 @@
 import type { Character, CharacterLocation, CharactersResponse } from '../types';
 
+const BASE_URL = 'https://rickandmortyapi.com/api/character';
+
 function isObject(value: unknown): value is Record<string, unknown> {
   return typeof value === 'object' && value !== null && !Array.isArray(value);
 }
@@ -56,10 +58,19 @@ export async function getCharacterList(
   searchParams: URLSearchParams,
   signal: AbortSignal,
 ): Promise<CharactersResponse> {
-  const baseUrl = 'https://rickandmortyapi.com/api/character';
   const query = searchParams.toString();
-  const url = `${baseUrl}?${query}`;
-  const data = await getJson(url, signal);
+  const url = `${BASE_URL}?${query}`;
+  const response = await fetch(url, { signal });
+
+  if (response.status === 404) {
+    return {
+      info: { count: 0, pages: 0, next: null, prev: null },
+      results: [],
+    };
+  }
+
+  if (!response.ok) throw new Error(`HTTP ${response.status}`);
+  const data: unknown = await response.json();
 
   if (!isCharactersResponse(data)) {
     throw new Error('Incorrect response format from the server');
@@ -69,8 +80,7 @@ export async function getCharacterList(
 }
 
 export async function getCharacterById(id: string, signal: AbortSignal): Promise<Character> {
-  const baseUrl = 'https://rickandmortyapi.com/api/character';
-  const url = `${baseUrl}/${id}`;
+  const url = `${BASE_URL}/${id}`;
   const data = await getJson(url, signal);
 
   if (!isCharacter(data)) {

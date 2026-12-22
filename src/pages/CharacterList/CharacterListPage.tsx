@@ -36,7 +36,7 @@ export default function CharacterListPage() {
         <SearchForm />
 
         {results.length === 0 ? (
-          <p>Персонажи по запросу «{searchQuery}» не найдены.</p>
+          <p>No characters found for the query “{searchQuery}".</p>
         ) : (
           <>
             <CharacterList characters={results} />

@@ -99,10 +99,10 @@ describe('search and static pages', () => {
   });
 
   it('reports an empty search result', async () => {
-    respond([]);
+    fetchMock.mockResolvedValue(new Response(null, { status: 404 }));
     renderAt('/characters?page=1&name=zzz');
 
-    expect(await screen.findByText(/не найдены/u)).toBeInTheDocument();
+    expect(await screen.findByText(/No characters found/u)).toBeInTheDocument();
   });
 
   it('shows the error page when the request fails', async () => {
