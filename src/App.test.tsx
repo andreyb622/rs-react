@@ -73,7 +73,9 @@ describe('App cart', () => {
     expect(await screen.findByText('Backpack')).toBeInTheDocument();
     expect(screen.getByRole('status', { name: 'Quantity of Backpack' })).toHaveTextContent('2');
   });
+});
 
+describe('App cart controls', () => {
   it('increases, decreases and removes on /cart', async () => {
     useCartStore.setState({ items: [{ id: 1, quantity: 1 }] });
     const user = renderApp('/cart');
