@@ -185,3 +185,75 @@
 - **Decision & justification:** Summary as its own component, count as total quantity (student, in code). No reason given.
 - **Concepts explained:** none this step.
 - **TODO:** Fix the failing test and formatting; then the theme decision.
+
+## 2026-12-28 — Split the long test block
+
+- **Did:** At the student's request the assistant split `describe('App cart')` in `src/App.test.tsx` into `App cart` and `App cart controls`; no test changed. Lint warning is gone.
+- **Options considered:** none.
+- **Decision & justification:** No design decision.
+- **Concepts explained:** none this step.
+- **TODO:** Theme decision and the Context vs store rationale.
+
+## 2026-12-28 — Theme via Context, and why the cart is in a store
+
+- **Did:** Recorded the choices. No theme code yet.
+- **Options considered:** What the context provides; where the Provider and the switch are; initial value and persistence; how the theme reaches CSS; Context vs store. Reading: `docs/context-api.md`.
+- **Decision & justification:**
+  - Context provides `theme: 'light' | 'dark'` and `toggleTheme()`, the value wrapped in `useMemo`.
+  - `ThemeProvider` wraps the routes in `App.tsx`; the switch is in the `Layout` header next to the summary.
+  - Always starts as `light` and is not saved after a reload — "the task requires only the cart to persist" (student's words, translated).
+  - A `useEffect` in `ThemeProvider` sets `document.documentElement.dataset.theme`; `:root[data-theme='dark']` overrides the CSS variables. No other direct DOM access.
+  - **Context vs store (feature 6):** "The theme changes rarely and the whole app needs it, so Context suits it: it passes the value down without extra dependencies. The cart changes often and different parts of the interface need different pieces of it, while Context re-renders all of its consumers on any value change. A store lets components subscribe only to what they need." (student's words, translated).
+- **Concepts explained:** none this step.
+- **TODO:** `ThemeContext`, the switch, dark variables and tests.
+
+## 2026-12-28 — Theme implementation review
+
+- **Did:** Added `src/theme/` (`ThemeContext`, `useTheme` that throws outside the provider, `ThemeProvider`), `ThemeToggle` in the header, dark CSS variables and tests. Assistant review: 32 tests and `tsc` and lint pass, coverage about 99%; `pnpm format` fails on four files. Not checked in a browser by the assistant.
+- **Options considered:** none new; follows the logged theme decisions.
+- **Decision & justification:** No new decision.
+- **Concepts explained:** none this step.
+- **TODO:** Format; student explains the `useMemo`; E2E scope; deploy.
+
+## 2026-12-28 — E2E tests
+
+- **Did:** Added `e2e/fixtures.ts` (stubs FakeStore with `page.route`), `e2e/shop.spec.ts` (add to cart, change quantity, persistence across navigation and reload, theme toggle) and updated the smoke spec. Assistant review: 5 of 5 pass headlessly against the built app (locally they need `NO_PROXY` for `localhost`); `pnpm format` fails on five files.
+- **Options considered:** Journeys; real API vs `page.route`; page object vs inline locators; how each test gets an empty cart.
+- **Decision & justification:** Stubbed API, inline locators with a shared fixture (student, in code). No reason given; justification still owed.
+- **Concepts explained:** none this step.
+- **TODO:** Reasons for the E2E choices; format; deploy.
+
+## 2026-12-28 — Why the E2E tests are built this way
+
+- **Did:** Recorded the owed justifications.
+- **Options considered:** Already logged above.
+- **Decision & justification (student's words, translated):**
+  - Stubbed API — "tests should not fail because of someone else's server, and with three known products exact totals like $35.00 can be checked; the price is that the tests will not notice if FakeStore changes its response format".
+  - No page object — "there are four scenarios and two screens, and `getByRole` with names already reads clearly; a page object is worth adding when the same locators repeat across many files and become awkward to change".
+  - Isolation — "`localStorage` belongs to the browser context, and Playwright creates a new context for every test, like a separate incognito window; it is empty and closed after the test, also in a parallel run".
+- **Concepts explained:** none this step.
+- **TODO:** Format; deploy.
+
+## 2026-12-28 — Deploy to GitHub Pages
+
+- **Did:** Recorded the choice. Assistant check: the repository already publishes to GitHub Pages after a successful CI run on the branch (`pages.yml` on `main`), under `/rs-react/state-management/`. `BrowserRouter` has no `basename`, and `404.html` is taken only from the routing module, so a direct visit to `/cart` would not open this app.
+- **Options considered:** Hosting; how `/cart` opens by a direct link.
+- **Decision & justification:** GitHub (student's choice). No reason given yet.
+- **Concepts explained:** base path vs router `basename`; why a static host needs a fallback for SPA addresses.
+- **TODO:** Add `basename`; decide how direct links work; reason for the hosting choice.
+
+## 2026-12-28 — Router basename for GitHub Pages
+
+- **Did:** At the student's request the assistant added `basename={import.meta.env.BASE_URL}` to `BrowserRouter` and ran `pnpm format:fix`. Checked with a build under `/rs-react/state-management/`: the list and `/cart` open by navigation; lint, `tsc` and 32 tests pass.
+- **Options considered:** none new; follows the logged GitHub Pages choice.
+- **Decision & justification:** No new decision. Direct links to `/cart` are still not decided.
+- **Concepts explained:** none this step.
+- **TODO:** Choose how direct links work (workflow on `main`, `HashRouter`, or leave as is).
+
+## 2026-12-28 — Hash routing for direct links
+
+- **Did:** At the student's request the assistant replaced `BrowserRouter` (with `basename`) by `HashRouter` in `src/main.tsx`. Lint, format, `tsc`, 32 unit tests and 5 E2E tests pass; in a headless browser, under the Pages path, `#/cart` opens directly and survives a reload, with no horizontal overflow at 375px.
+- **Options considered:** Change `pages.yml` on `main`; `HashRouter`; leave as is.
+- **Decision & justification:** `HashRouter` — "GitHub Pages serves only existing files and there is no `/cart` file. The browser does not send anything after `#` to the server, so the server always returns `index.html` and the application picks the page" (student's words, translated).
+- **Concepts explained:** none this step.
+- **TODO:** Commit, push, check the live site, open the PR.
