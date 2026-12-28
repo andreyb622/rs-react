@@ -1,0 +1,59 @@
+@property --background {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: #f4f7f2;
+}
+
+@property --surface {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: #ffffff;
+}
+
+@property --text {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: #17241c;
+}
+
+@property --muted {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: #4d6155;
+}
+
+@property --border {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: #dbe5da;
+}
+
+@property --accent {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: #0f7a4f;
+}
+
+:root {
+  --background: #f4f7f2;
+  --surface: #ffffff;
+  --text: #17241c;
+  --muted: #4d6155;
+  --border: #dbe5da;
+  --accent: #0f7a4f;
+
+  color-scheme: light;
+  font-family: system-ui, sans-serif;
+  line-height: 1.5;
+}
+
+:root[data-theme='dark'] {
+  --background: #0d1511;
+  --surface: #15201a;
+  --text: #e9f3ec;
+  --muted: #9db3a5;
+  --border: #263a2f;
+  --accent: #6ee7b0;
+
+  color-scheme: dark;
+}
