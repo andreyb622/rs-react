@@ -305,3 +305,19 @@
 - **Decision & justification:** No design decision beyond the chosen style.
 - **Concepts explained:** `color-mix` makes one rule work for both theme colours.
 - **TODO:** Commit and push.
+
+## 2026-12-28 — Forest palette and theme animations
+
+- **Did:** At the student's request the assistant switched the colours in `src/index.css` to the forest palette, registered the colour variables with `@property` so they transition between themes, and added an icon animation on switching. CSS only; both animations are off with `prefers-reduced-motion`. Not committed.
+- **Options considered:** Keep the current palette; warm paper; forest (screenshots of the last two).
+- **Decision & justification:** Forest, CSS-only animations. Declined by student — no reason given. Justification still owed.
+- **Concepts explained:** `@property` makes a custom property animatable.
+- **TODO:** Commit and push; update the PR screenshot.
+
+## 2026-12-28 — Styles split into a folder
+
+- **Did:** At the student's request the assistant split `src/index.css` into `src/styles/` (`theme`, `base`, `header`, `products`, `cart`, `animations`, joined by `index.css`) and updated the import in `main.tsx`. The rules of the built CSS are identical; lint, format, `tsc`, 32 unit and 5 E2E tests pass. Not committed.
+- **Options considered:** none.
+- **Decision & justification:** Separate style files by meaning (student). No reason given.
+- **Concepts explained:** CSS `@import` is bundled by Vite into one file.
+- **TODO:** Commit and push.
