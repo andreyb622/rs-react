@@ -45,11 +45,6 @@
   color: var(--muted);
 }
 
-.header nav a:hover {
-  background: color-mix(in srgb, var(--accent) 10%, transparent);
-  color: var(--accent);
-}
-
 .header nav a[aria-current='page'] {
   background: color-mix(in srgb, var(--accent) 16%, transparent);
   color: var(--accent);
@@ -76,10 +71,6 @@
   color: var(--text);
   font-weight: 600;
   font-variant-numeric: tabular-nums;
-}
-
-.cart-link:hover {
-  border-color: var(--accent);
 }
 
 .cart-count {
