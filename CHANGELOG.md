@@ -321,3 +321,19 @@
 - **Decision & justification:** Separate style files by meaning (student). No reason given.
 - **Concepts explained:** CSS `@import` is bundled by Vite into one file.
 - **TODO:** Commit and push.
+
+## 2026-12-28 — Hover and press effects
+
+- **Did:** At the student's request the assistant added `src/styles/interactions.css`: accent tint on hover, stronger tint and slight scale on press for buttons and header links, underline and opacity for links in the content. CSS only; the scale animation is off with `prefers-reduced-motion`. Not committed.
+- **Options considered:** none.
+- **Decision & justification:** Add hover and press effects (student). No reason given.
+- **Concepts explained:** `:hover` and `:active` pseudo-classes.
+- **TODO:** Commit and push.
+
+## 2026-12-28 — One place for hover and press styles
+
+- **Did:** At the student's request the assistant moved every `:hover` and `:active` rule into `src/styles/interactions.css` and merged the repeated ones. Computed styles of the header controls and the add-to-cart button in idle, hover and press states are the same as before; lint, format, 32 unit and 5 E2E tests pass. Not committed.
+- **Options considered:** none.
+- **Decision & justification:** No duplicated hover rules (student). No reason given.
+- **Concepts explained:** selector specificity and order; `:not([aria-current])` keeps the current page tint.
+- **TODO:** Commit and push.
