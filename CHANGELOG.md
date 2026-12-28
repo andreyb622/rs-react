@@ -129,3 +129,59 @@
 - **Decision & justification:** Move on (student: leave it if nothing is critical). Declined by student — no reason given for ignoring non-integer quantities; justification still owed.
 - **Concepts explained:** none this step.
 - **TODO:** Non-integer test and duplicate ids, if time allows; screens of the app.
+
+## 2026-12-28 — Screens and shared layout
+
+- **Did:** Recorded the sketch. No UI code yet.
+- **Options considered:** Which screens exist and at which addresses, what stays in the layout across navigation, where the summary, the theme switch and the quantity controls are (task features 3–5).
+- **Decision & justification:** `/` product list with an "add to cart" button, `/cart`, `*` not found. A shared sticky header with navigation, cart summary and theme switch stays; only the `Outlet` content changes. The summary shows item count and total and links to `/cart`; quantities are changed and items removed on `/cart` (student's words, translated).
+- **Concepts explained:** none this step.
+- **TODO:** Router mode; build the layout and pages.
+
+## 2026-12-28 — React Router mode
+
+- **Did:** Recorded the choice. No UI code yet.
+- **Options considered:** Declarative vs data mode (criteria: need for `loader`/`errorElement` when the store loads products, rendering the layout in tests, what can be explained on review). Reading: `docs/router.md`.
+- **Decision & justification:** Declarative — "the router only has to show a page for an address; products are loaded by the Zustand store, so data mode loaders and actions would duplicate it" (student's words, translated).
+- **Concepts explained:** none this step.
+- **TODO:** Router, layout with header, three page stubs, `loadProducts` in a layout `useEffect`.
+
+## 2026-12-28 — UI skeleton review
+
+- **Did:** Added the router, `Layout` with `loadProducts`, product list, cart page, not-found page, `LoadStatus`, `formatPrice`, `getCartTotal` and styles. Assistant review: `tsc`, lint and build pass; `App.test.tsx` fails (no router); `pnpm format` fails on `App.tsx` and `main.tsx`; `getCartTotal` is not used yet. Not checked in a browser by the assistant.
+- **Options considered:** none new; follows the logged screen and router decisions.
+- **Decision & justification:** No new decision.
+- **Concepts explained:** nested layout routes in declarative mode.
+- **TODO:** Fix the test and formatting; add-to-cart button, quantity controls, header summary; student explains the store selectors.
+
+## 2026-12-28 — App tests
+
+- **Did:** Replaced the starter smoke test with App tests (`MemoryRouter`, mocked API): error and retry, unknown address, cart page quantities. Assistant review: 24 tests and `tsc` and lint pass; `pnpm format` fails on three files. The add-to-cart button is not written yet.
+- **Options considered:** none new.
+- **Decision & justification:** No new decision.
+- **Concepts explained:** none this step.
+- **TODO:** Add-to-cart button; format; student explains the store selectors.
+
+## 2026-12-28 — Add-to-cart button
+
+- **Did:** Student added the button to `ProductCard` (selects only `addItem`, `aria-label` with the product title). Assistant review: 24 tests, `tsc` and lint pass; `pnpm format` fails on `ProductCard.tsx`; no test for adding from `/` yet.
+- **Options considered:** none new.
+- **Decision & justification:** No new decision.
+- **Concepts explained:** none this step.
+- **TODO:** Test adding to the cart; student explains why the card does not re-render on a click; quantity controls on `/cart`.
+
+## 2026-12-28 — Cart controls on /cart
+
+- **Did:** Student added increase, decrease and remove buttons to `CartRow` and tests for adding from `/` and changing the cart. Assistant review: 27 tests and `tsc` pass, coverage about 94%; one lint warning (too long `describe` in `App.test.tsx`); `pnpm format` fails on three files.
+- **Options considered:** Who subscribes to the store, `CartPage` or `CartRow`; what decrease does at quantity 1.
+- **Decision & justification:** `CartRow` subscribes to the actions; decrease at 1 removes the item (student, in code; follows the logged `quantity <= 0` rule). No reason given for the subscription place.
+- **Concepts explained:** none this step.
+- **TODO:** Header summary; format and lint warning.
+
+## 2026-12-28 — Header cart summary
+
+- **Did:** Student added `CartSummary` (item count as the sum of quantities, total or "calculating…" / "prices unavailable" with Retry, link to `/cart`) with tests, and removed the separate "Cart" nav link. Assistant review: `tsc` passes; 29 of 30 tests pass, `App.test.tsx` still clicks a link named "Cart"; `pnpm format` fails on four files; one lint warning.
+- **Options considered:** none new; follows the logged summary behaviour.
+- **Decision & justification:** Summary as its own component, count as total quantity (student, in code). No reason given.
+- **Concepts explained:** none this step.
+- **TODO:** Fix the failing test and formatting; then the theme decision.
