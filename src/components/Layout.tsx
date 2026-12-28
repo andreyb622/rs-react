@@ -14,12 +14,19 @@ export function Layout() {
   return (
     <>
       <header className="header">
-        <strong>Mini-shop</strong>
-        <nav>
-          <NavLink to="/">Products</NavLink>
-        </nav>
-        <CartSummary />
-        <ThemeToggle />
+        <div className="header-inner">
+          <strong className="brand">
+            <span className="brand-mark" aria-hidden="true">
+              M
+            </span>
+            <span className="brand-name">Mini-shop</span>
+          </strong>
+          <nav>
+            <NavLink to="/">Products</NavLink>
+          </nav>
+          <CartSummary />
+          <ThemeToggle />
+        </div>
       </header>
       <main>
         <Outlet />
