@@ -9,6 +9,16 @@
   font-family: system-ui, sans-serif;
 }
 
+:root[data-theme='dark'] {
+  --background: #18181b;
+  --surface: #27272a;
+  --text: #f4f4f5;
+  --border: #52525b;
+  --accent: #93c5fd;
+
+  color-scheme: dark;
+}
+
 body {
   margin: 0;
   background: var(--background);

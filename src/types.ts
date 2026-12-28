@@ -33,3 +33,10 @@ export interface CartState {
   setQuantity: (id: Product['id'], quantity: number) => void;
   removeItem: (id: Product['id']) => void;
 }
+
+export type Theme = 'light' | 'dark';
+
+export interface ThemeContextValue {
+  theme: Theme;
+  toggleTheme: () => void;
+}
