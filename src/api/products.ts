@@ -1,9 +1,7 @@
 import type { Product, Rating } from '../types';
+import { isRecord } from '../utils/isRecord';
 
 const PRODUCTS_URL = 'https://fakestoreapi.com/products';
-
-const isRecord = (value: unknown): value is Record<string, unknown> =>
-  typeof value === 'object' && value !== null;
 
 const isRating = (value: unknown): value is Rating =>
   isRecord(value) && typeof value.rate === 'number' && typeof value.count === 'number';

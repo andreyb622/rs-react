@@ -97,3 +97,35 @@
   - `persist` with a custom `merge` and a type guard — "invalid JSON already leaves an empty cart, but valid JSON of the wrong shape (for example `items: \"abc\"`) would reach the store without a check and could break the interface" (student's words, translated).
 - **Concepts explained:** none this step.
 - **TODO:** Cart store and its tests; how strict the guard is about quantity values.
+
+## 2026-12-28 — Cart store review
+
+- **Did:** Student moved `isRecord` to `src/utils/isRecord.ts` and wrote `src/store/cartStore.ts` (`persist` with `partialize` and a checked `merge`). Assistant review: lint and `tsc` pass; `pnpm format` fails on three files; no cart tests yet, so coverage is below the thresholds. `setQuantity` accepts a fraction that the guard rejects after a reload, which empties the whole cart.
+- **Options considered:** none new; follows the logged cart decisions.
+- **Decision & justification:** No new decision.
+- **Concepts explained:** none this step.
+- **TODO:** Decide how `setQuantity` treats non-integers; cart tests; fix formatting.
+
+## 2026-12-28 — Non-integer quantity in the cart
+
+- **Did:** Recorded the choice.
+- **Options considered:** What `setQuantity` does with a fraction or `NaN`, which the persisted-data guard rejects after a reload.
+- **Decision & justification:** The store ignores a non-integer value (including `NaN`) and keeps the previous quantity (student's words, translated). The reason is not stated yet.
+- **Concepts explained:** none this step.
+- **TODO:** The student has added the check; test it; justification owed.
+
+## 2026-12-28 — Cart tests
+
+- **Did:** Added `src/store/cartStore.test.ts` (actions and restoring from `localStorage`). Assistant review: 22 tests pass, coverage 98%, lint, format and `tsc` pass; no test for a non-integer quantity yet.
+- **Options considered:** none new.
+- **Decision & justification:** No new decision.
+- **Concepts explained:** none this step.
+- **TODO:** Test `2.5` and `NaN`; reason for ignoring non-integers.
+
+## 2026-12-28 — Cart store left as is
+
+- **Did:** No code change. The student closed the cart step without a test for non-integer quantities and without handling duplicate ids in stored data.
+- **Options considered:** Add the test and look at duplicate ids, or move on; neither blocks the thresholds.
+- **Decision & justification:** Move on (student: leave it if nothing is critical). Declined by student — no reason given for ignoring non-integer quantities; justification still owed.
+- **Concepts explained:** none this step.
+- **TODO:** Non-integer test and duplicate ids, if time allows; screens of the app.

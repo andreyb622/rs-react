@@ -26,3 +26,10 @@ export interface ProductsState {
   error: string | null;
   loadProducts: () => Promise<void>;
 }
+
+export interface CartState {
+  items: CartItem[];
+  addItem: (id: Product['id']) => void;
+  setQuantity: (id: Product['id'], quantity: number) => void;
+  removeItem: (id: Product['id']) => void;
+}
