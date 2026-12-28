@@ -43,3 +43,57 @@
 - **Decision & justification:** All fields of every item are checked (student, in code). No reason given yet.
 - **Concepts explained:** Types are erased after compilation, so external data is checked at runtime.
 - **TODO:** Fix formatting; justify the check scope; products store.
+
+## 2026-12-28 — Products store
+
+- **Did:** Student wrote `src/store/productsStore.ts` (`products`, `status`, `error`, `loadProducts` with an early return, `loading` set before `await`, errors caught as `unknown`). Assistant review: lint and format pass; `tsc` fails on a wrong type import path (`../types/product.ts`); the status union repeats `ProductsStatus`.
+- **Options considered:** none new; follows the logged store decision.
+- **Decision & justification:** Already logged above; no new decision.
+- **Concepts explained:** none this step.
+- **TODO:** Fix the import, reuse `ProductsStatus`, decide what to test in the store.
+
+## 2026-12-28 — Products store fixes
+
+- **Did:** Student fixed the type import, reused `ProductsStatus` and moved `ProductsState` to `src/types.ts`. Assistant review: lint, `tsc` and tests pass; `pnpm format` fails on quote style in two files.
+- **Options considered:** none new.
+- **Decision & justification:** No new decision.
+- **Concepts explained:** none this step.
+- **TODO:** Fix formatting and the editor's formatter; testing strategy for the store.
+
+## 2026-12-28 — Testing strategy for the products store
+
+- **Did:** Recorded the choice. No tests yet.
+- **Options considered:** Mock global `fetch` (`vi.stubGlobal`) vs mock the `api/products` module (`vi.mock`); reset with `setState` in `beforeEach` vs re-importing the module. Reading: Zustand testing guide, Vitest mocking guide.
+- **Decision & justification:**
+  - Mock `api/products` with `vi.mock` — no reason given yet; justification still owed. (The earlier store decision mentioned a mocked `fetch`.)
+  - Reset the store between tests — "the store is one for the whole test file, and without a reset, `success` from the previous test would make `loadProducts` return early" (student's words, translated).
+  - Scenarios: successful load, error (`Error` and non-`Error`), no second request while loading or success, retry from error with the message cleared.
+- **Concepts explained:** none this step.
+- **TODO:** Justify the mock choice; write the store tests; decide how `fetchProducts` and its type guard are tested.
+
+## 2026-12-28 — Why the store tests mock the API module
+
+- **Did:** Recorded the owed justification. No tests yet.
+- **Options considered:** Already logged above.
+- **Decision & justification:** `vi.mock` of `api/products` — "the store tests check state transitions and only need the request to succeed or fail; with `vi.mock` they do not depend on the URL or the response format, so API changes do not break them" (student's words, translated).
+- **Concepts explained:** none this step.
+- **TODO:** Write the store tests; test `fetchProducts` and its type guard separately.
+
+## 2026-12-28 — Tests for the products store and request
+
+- **Did:** Added `src/store/productsStore.test.ts` (`vi.mock` of the API module) and `src/api/products.test.ts` (stubbed `fetch`). Assistant review: 13 tests pass, coverage 100%, lint and `tsc` pass; `pnpm format` still fails on `productsStore.ts` and `types.ts`.
+- **Options considered:** none new; follows the logged testing decision.
+- **Decision & justification:** No new decision.
+- **Concepts explained:** `vi.mock`, `mockResolvedValue` / `mockRejectedValue`, the arrange-act-assert shape of a store test.
+- **TODO:** Fix formatting; student explains which test fails if `loading` is set after `await`; then the cart store.
+
+## 2026-12-28 — Cart store and persistence
+
+- **Did:** Recorded the choices. No cart code yet.
+- **Options considered:** Separate cart store vs cart inside the products store; which actions and what happens at quantity 0; `persist` middleware vs own code, and broken data in `localStorage`. Reading: `docs/state-management.md`, Zustand persist docs.
+- **Decision & justification:**
+  - Separate store holding `CartItem` — "the user changes the cart and `localStorage` keeps it, while products come from the server, so together they only complicate persisting and reset" (student's words, translated).
+  - `addItem(id)` (increments an existing item), `setQuantity(id, quantity)`, `removeItem(id)`; `quantity <= 0` removes the item — "so there are no rows with zero" (student's words, translated).
+  - `persist` with a custom `merge` and a type guard — "invalid JSON already leaves an empty cart, but valid JSON of the wrong shape (for example `items: \"abc\"`) would reach the store without a check and could break the interface" (student's words, translated).
+- **Concepts explained:** none this step.
+- **TODO:** Cart store and its tests; how strict the guard is about quantity values.

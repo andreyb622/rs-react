@@ -19,3 +19,10 @@ export type CartItem = {
   id: Product['id'];
   quantity: number;
 };
+
+export interface ProductsState {
+  products: Product[];
+  status: ProductsStatus;
+  error: string | null;
+  loadProducts: () => Promise<void>;
+}
