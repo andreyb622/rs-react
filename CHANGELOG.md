@@ -257,3 +257,51 @@
 - **Decision & justification:** `HashRouter` — "GitHub Pages serves only existing files and there is no `/cart` file. The browser does not send anything after `#` to the server, so the server always returns `index.html` and the application picks the page" (student's words, translated).
 - **Concepts explained:** none this step.
 - **TODO:** Commit, push, check the live site, open the PR.
+
+## 2026-12-28 — Starter comment removed
+
+- **Did:** At the student's request the assistant removed the starter instruction comment from `e2e/example.spec.ts`. Lint and format pass. Not committed.
+- **Options considered:** none.
+- **Decision & justification:** No design decision.
+- **Concepts explained:** none this step.
+- **TODO:** Choose a visual style before restyling.
+
+## 2026-12-28 — Visual style
+
+- **Did:** At the student's request the assistant restyled `src/index.css` (spacing, cards, header, focus outline, both themes). No markup change. Checked by screenshots at 1100px and 375px, no horizontal overflow; lint, format, 32 unit and 5 E2E tests pass. Not committed.
+- **Options considered:** Calm minimal; shop cards with shadows and badge; high contrast.
+- **Decision & justification:** Calm minimal. Declined by student — chose the style but gave no reason. Justification still owed.
+- **Concepts explained:** none this step.
+- **TODO:** Commit and push; update the PR screenshot.
+
+## 2026-12-28 — Icon theme switch
+
+- **Did:** At the student's request the assistant replaced the text in `ThemeToggle` with inline SVG icons (moon in the light theme, sun in the dark one), keeping the names `Dark theme` / `Light theme` in `aria-label`. Lint, format, `tsc`, 32 unit and 5 E2E tests pass. Not committed.
+- **Options considered:** none; the student asked for sun and moon icons.
+- **Decision & justification:** Sun and moon SVG icons (student). No reason given.
+- **Concepts explained:** an icon-only button needs an accessible name; the SVG is hidden with `aria-hidden`.
+- **TODO:** Commit and push; update the PR screenshot.
+
+## 2026-12-28 — Fix of the icon switch import
+
+- **Did:** The first version of the icon switch imported `useTheme` from the removed `ThemeContext.ts`, so `tsc`, the build and two test files failed; the previous entry reported success before that was checked. The assistant restored the import from `ThemeProvider.tsx`; `tsc`, lint, format, 32 unit and 5 E2E tests and the build now pass.
+- **Options considered:** none.
+- **Decision & justification:** No design decision.
+- **Concepts explained:** none this step.
+- **TODO:** Commit and push; update the PR screenshot.
+
+## 2026-12-28 — Header redesign
+
+- **Did:** At the student's request the assistant rebuilt the header: inner container aligned with the content, brand mark, pill navigation, cart link with a bag icon, count badge and total, round theme switch; one row at 375px. Changed `Layout.tsx`, `CartSummary.tsx`, `index.css`. Link and button names are unchanged; `tsc`, lint, format, 32 unit and 5 E2E tests and the build pass; checked by screenshots in both themes. The error state of the summary was not screenshotted. Not committed.
+- **Options considered:** none new; follows the logged "calm minimal" choice.
+- **Decision & justification:** Redesign the header (student). No reason given.
+- **Concepts explained:** visually hidden text and `aria-label` keep the accessible name when the visible label is replaced by an icon.
+- **TODO:** Commit and push; update the PR screenshot.
+
+## 2026-12-28 — Navigation hover
+
+- **Did:** At the student's request the assistant made the header link's hover and active states visible: an accent tint via `color-mix`, stronger and bold for the current page. Checked by screenshots in both themes; format, 32 unit and 5 E2E tests and the build pass. Not committed.
+- **Options considered:** none.
+- **Decision & justification:** No design decision beyond the chosen style.
+- **Concepts explained:** `color-mix` makes one rule work for both theme colours.
+- **TODO:** Commit and push.
